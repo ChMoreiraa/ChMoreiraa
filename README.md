@@ -1,10 +1,12 @@
-<!-- Banner -->
+<!-- CHM//OS · os painéis abaixo e a frota do Galaga são redesenhados a cada hora pela Action "varredura" (scripts/hud.mjs e scripts/frota.mjs) e publicados no ramo output. -->
+
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0E0D13,100:1E1530&height=150&section=header&text=Carlos%20Henrique%20Moreira&fontColor=EDEDF0&fontSize=40&fontAlignY=42&desc=Engenheiro%20de%20IA%20%C2%B7%20Controller%20Automotive%20%C2%B7%20S%C3%A3o%20Jos%C3%A9%20dos%20Campos%2FSP&descSize=16&descAlignY=72&descColor=A78BFA" alt="Carlos Henrique Moreira: Engenheiro de IA na Controller Automotive, São José dos Campos/SP" />
+  <img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/hud-boot.svg" width="100%" alt="K.A.I., o robô da oficina, liga o CHM//OS: checagem do sistema com os números reais do GitHub e o nome Carlos Henrique Moreira, Engenheiro de IA na Controller Automotive" />
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&duration=3200&pause=1200&color=A78BFA&center=true&vCenter=true&width=640&lines=IA+e+dados+dentro+dos+sistemas+da+empresa.;Agentes+de+IA+trabalhando+em+c%C3%B3digo+de+produ%C3%A7%C3%A3o.;Java+%C2%B7+Spring+Boot+%C2%B7+PostgreSQL+%C2%B7+React+%C2%B7+Python;Automa%C3%A7%C3%A3o+do+dia+a+dia%3A+n8n%2C+Node+e+PowerShell." alt="IA e dados dentro dos sistemas da empresa. Agentes de IA trabalhando em código de produção." />
+  Esta página não é um texto parado. É um <b>painel vivo</b>: a cada hora ela se redesenha com os meus dados do GitHub.<br/>
+  O robozinho aí em cima é o <b>K.A.I.</b>, a IA da oficina, e ele responde a quem manda comandos por aqui. <a href="#kai">Experimente.</a>
 </p>
 
 <p align="center">
@@ -12,19 +14,17 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/placa-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/placa-light.svg">
-      <img src="assets/placa-dark.svg" alt="Meu portfólio: chmoreira.netlify.app" width="440" />
+      <img src="assets/placa-dark.svg" alt="K.A.I. segurando a placa do meu portfólio: chmoreira.netlify.app" width="440" />
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/carlos-henrique-moreira-gon%C3%A7alves-b2720b323/"><img src="https://img.shields.io/badge/LinkedIn-Carlos%20Henrique-7C3AED?style=for-the-badge&logo=linkedin&logoColor=A78BFA&labelColor=15131C&color=7C3AED" alt="LinkedIn" /></a>
-  <a href="mailto:ch.moreiragoncalves26@gmail.com"><img src="https://img.shields.io/badge/E--mail-ch.moreiragoncalves26%40gmail.com-7C3AED?style=for-the-badge&logo=gmail&logoColor=A78BFA&labelColor=15131C&color=7C3AED" alt="E-mail" /></a>
+  <a href="https://www.linkedin.com/in/carlos-henrique-moreira-gon%C3%A7alves-b2720b323/"><img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/canal-linkedin.svg" alt="LinkedIn" /></a>
+  <a href="mailto:ch.moreiragoncalves26@gmail.com"><img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/canal-email.svg" alt="E-mail: ch.moreiragoncalves26@gmail.com" /></a>
 </p>
 
----
-
-### Sobre
+## 🧬 Ficha do piloto
 
 Engenheiro de IA na **Controller Automotive**, em São José dos Campos/SP. Coloco IA e dados para trabalhar dentro dos sistemas da empresa, do back-end ao agente que revisa o código.
 
@@ -36,51 +36,96 @@ Engenheiro de IA na **Controller Automotive**, em São José dos Campos/SP. Colo
 
 <sub>🇺🇸 AI engineer at Controller Automotive (São José dos Campos, Brazil): AI agents working on production code, Java/Spring back-end, data and automation.</sub>
 
----
-
-### Projetos em destaque
-
-**No trabalho** · repositórios privados da empresa: aqui vai o que eles fazem, sem o código.
-
-| | Projeto | O que é | Stack |
-|---|---|---|---|
-| 🛡️ | **Ombuds Guardian** | Plataforma de ouvidoria para empresas de vistoria: canal público de manifestações e denúncias, tratamento com prazos, cobrança e NFS-e, acesso com MFA e escopo por empresa. | Java · Spring Boot 4 · PostgreSQL 18 · Flyway · React · Vite |
-| 🚗 | **VeroCar** | Marketplace de veículos com antifraude, vistoria e compra assistida. | React 19 · TanStack Start · TypeScript · Supabase |
-
-**Pessoais**
-
-| | Projeto | O que é | Stack |
-|---|---|---|---|
-| 🤟 | **[LibrasFlow](https://github.com/ChMoreiraa/LibrasFloww)** | Reconhece o alfabeto de Libras em tempo real pela webcam e forma palavras com feedback na tela. | Python · OpenCV · MediaPipe · scikit-learn |
-| 💈 | **[Barbú](https://github.com/ChMoreiraa/Barbearia_Barbu)** | App de agendamento para barbearias: conta do cliente, escolha de barbeiro e horário, histórico, pontos de fidelidade e lembretes. | Flutter · Dart · Firebase |
-| 📮 | **[CEPFlow](https://github.com/ChMoreiraa/CEPFlow---API)** | API REST que consulta e valida endereços pelo CEP sobre o ViaCEP, sem estado e com testes. [Ver no ar](https://cepflow.onrender.com/docs) | Python · FastAPI · Pydantic · HTTPX · Docker |
-
----
-
-### Tecnologias
+## 🛠️ Arsenal
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,java,js,ts&theme=dark" alt="Linguagens" /><br/>
-  <img src="https://skillicons.dev/icons?i=spring,python,fastapi,nodejs,postgres,supabase&theme=dark" alt="Back-end e bancos" /><br/>
-  <img src="https://skillicons.dev/icons?i=react,vite,tailwind,html,css&theme=dark" alt="Front-end" /><br/>
-  <img src="https://skillicons.dev/icons?i=docker,githubactions,git,github,powershell&theme=dark" alt="Infraestrutura e ferramentas" />
+  <img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/mark-1.svg" width="32%" alt="Mark I · Ombuds Guardian: plataforma de ouvidoria para empresas de vistoria (repositório da empresa, classificado)" />
+  <img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/mark-2.svg" width="32%" alt="Mark II · VeroCar: marketplace de veículos com antifraude (repositório da empresa, classificado)" />
+  <a href="https://github.com/ChMoreiraa/LibrasFloww"><img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/mark-3.svg" width="32%" alt="Mark III · LibrasFlow: reconhecimento do alfabeto de Libras pela webcam" /></a>
+  <a href="https://github.com/ChMoreiraa/Barbearia_Barbu"><img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/mark-4.svg" width="32%" alt="Mark IV · Barbú: app de agendamento para barbearias em Flutter e Firebase" /></a>
+  <a href="https://github.com/ChMoreiraa/CEPFlow---API"><img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/mark-5.svg" width="32%" alt="Mark V · CEPFlow: API REST de endereços pelo CEP" /></a>
 </p>
+
+Os dois primeiros marks são da empresa: o que fazem está aqui, o código não. Os outros três são pessoais. Clique para abrir o repositório, e o CEPFlow ainda está [no ar](https://cepflow.onrender.com/docs). O status vem do último push: **em voo** (até 30 dias), **operacional** (até 6 meses) ou **no hangar**.
+
+## 🧩 Sistemas instalados
+
+<img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/sistemas.svg" width="100%" alt="Sistemas instalados: linguagens (Python, Java, JavaScript, TypeScript), back-end e dados (Spring Boot, FastAPI, Node.js, PostgreSQL, Supabase, Flyway, Hibernate, Testcontainers), front-end (React, Vite, Tailwind, HTML, CSS), infra (Docker, GitHub Actions, Git, GitHub, PowerShell) e IA (Claude Code, n8n)" />
+
+## ⚡ Núcleo de energia
+
+<img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/nucleo.svg" width="100%" alt="Reator com o total de contribuições dos últimos 12 meses no centro, anel colorido com as linguagens, barras de commits, PRs, revisões e issues, e a energia por semana" />
+
+O anel do reator é feito das linguagens que estão de fato nos meus repositórios públicos, na proporção do código. O centro é o total de contribuições do último ano. Nada aqui é digitado à mão.
+
+## 📡 Radar
+
+<img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/radar.svg" width="100%" alt="Radar com varredura girando: cada ponto é um projeto do arsenal, mais perto do centro quanto mais recente o último push; os da empresa aparecem como losangos vermelhos" />
+
+No radar só entram os projetos do arsenal. Quanto mais perto do centro, mais recente o último push, e o ponto ciano é o alvo mais quente. Os losangos vermelhos são os projetos da empresa: o sinal existe, mas a posição é embaralhada de propósito.
+
+## 🎮 Intervalo
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Claude%20Code-15131C?style=flat-square&logo=anthropic&logoColor=A78BFA" alt="Claude Code" />
-  <img src="https://img.shields.io/badge/n8n-15131C?style=flat-square&logo=n8n&logoColor=A78BFA" alt="n8n" />
-  <img src="https://img.shields.io/badge/Flyway-15131C?style=flat-square&logo=flyway&logoColor=A78BFA" alt="Flyway" />
-  <img src="https://img.shields.io/badge/Hibernate-15131C?style=flat-square&logo=hibernate&logoColor=A78BFA" alt="Hibernate" />
-  <img src="https://img.shields.io/badge/Testcontainers-15131C?style=flat-square" alt="Testcontainers" />
+  🚨 <b>Ele tá jogando Galaga!</b> Achou que não notaríamos, mas notamos.<br/>
+  <sub>K.A.I., monitorando</sub>
 </p>
-
----
-
-### Atividade
 
 <!-- Para voltar à centopeia: troque "frota-" por "centopeia-" nas três URLs abaixo (o workflow gera as duas). -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/frota-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/frota-light.svg">
-  <img alt="Uma frota alienígena ataca em ondas e uma nave atira nela lá de baixo; cada inimigo abatido vira um dia do meu gráfico de contribuições, que começa vazio e vai se montando" src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/frota-dark.svg">
+  <img alt="Uma frota alienígena ataca em ondas e duas naves atiram nela lá de baixo; cada inimigo abatido vira um dia do meu gráfico de contribuições, que começa vazio e vai se montando" src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/frota-dark.svg">
 </picture>
+
+<a id="kai"></a>
+
+## 🎙️ Fale com o K.A.I.
+
+<img src="https://raw.githubusercontent.com/ChMoreiraa/ChMoreiraa/output/terminal.svg" width="100%" alt="Terminal do K.A.I., com o robô ao lado, mostrando os últimos comandos enviados pelos visitantes e as respostas" />
+
+Não dá para digitar no terminal: ele é uma imagem. A conversa acontece pelas issues. Clique num comando e o GitHub abre uma issue já preenchida (precisa estar logado): é só enviar. O K.A.I. responde na issue em cerca de um minuto, fecha a issue e, alguns minutos depois, o seu nome aparece no terminal acima. Também dá para escrever o título à mão, começando com `kai:`.
+
+| Comando | O que acontece |
+|---|---|
+| [`kai: status`](https://github.com/ChMoreiraa/ChMoreiraa/issues/new?title=kai%3A+status&body=S%C3%B3+enviar.+O+K.A.I.+responde+aqui+em+cerca+de+um+minuto.) | relatório do sistema com os números do momento |
+| [`kai: scan`](https://github.com/ChMoreiraa/ChMoreiraa/issues/new?title=kai%3A+scan&body=S%C3%B3+enviar.+O+K.A.I.+responde+aqui+em+cerca+de+um+minuto.) | varredura dos projetos em destaque |
+| [`kai: arsenal`](https://github.com/ChMoreiraa/ChMoreiraa/issues/new?title=kai%3A+arsenal&body=S%C3%B3+enviar.+O+K.A.I.+responde+aqui+em+cerca+de+um+minuto.) | ficha de cada projeto |
+| [`kai: contato`](https://github.com/ChMoreiraa/ChMoreiraa/issues/new?title=kai%3A+contato&body=S%C3%B3+enviar.+O+K.A.I.+responde+aqui+em+cerca+de+um+minuto.) | canais para falar com o humano responsável |
+| [`kai: piada`](https://github.com/ChMoreiraa/ChMoreiraa/issues/new?title=kai%3A+piada&body=S%C3%B3+enviar.+O+K.A.I.+responde+aqui+em+cerca+de+um+minuto.) | humor de máquina, sem garantia |
+| [`kai: protocolo festa`](https://github.com/ChMoreiraa/ChMoreiraa/issues/new?title=kai%3A+protocolo+festa&body=S%C3%B3+enviar.+O+K.A.I.+responde+aqui+em+cerca+de+um+minuto.) | 🎉 **a página inteira fica dourada, com confete, por 1 hora, para todo mundo que abrir.** Seu nome vai na faixa. |
+
+## 🗂️ Arquivos confidenciais
+
+<details>
+<summary><b>🔒 Arquivo 01 · Esquadrão de agentes</b></summary>
+<br/>
+
+Na minha máquina, a IA não é um chat: é uma equipe. Cada agente tem nome, função e limite.
+
+- **O orquestrador** conhece todos os projetos, mostra quem está fazendo o quê e só delega com aprovação.
+- **A revisora** lê cada pull request e não aprova nada sem o CI verde.
+- **O planejador** quebra uma tarefa grande em etapas, escolhe o modelo e o esforço certos para cada uma e só roda com o plano aprovado.
+- **O zelador** cuida do próprio ambiente: memória, processos e automações do dia a dia.
+
+O K.A.I. desta página é o membro mais novo, o único com corpo de robô e o único que fala com estranhos.
+
+</details>
+
+<details>
+<summary><b>🔒 Arquivo 02 · Protocolo de autodestruição</b></summary>
+<br/>
+
+```
+> iniciar autodestruição
+K.A.I. ▸ negado. Motivo: ainda tem PR aberto esperando revisão.
+K.A.I. ▸ sugestão alternativa: git stash && café
+```
+
+</details>
+
+---
+
+<p align="center">
+  <sub>CHM//OS · painéis e frota redesenhados a cada hora por GitHub Actions · K.A.I. responde pelas issues · código em <a href="scripts/">scripts/</a></sub>
+</p>

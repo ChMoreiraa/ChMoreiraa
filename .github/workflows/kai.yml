@@ -1,0 +1,54 @@
+name: K.A.I. · comandos
+
+# Quem abre uma issue com título "kai: <comando>" recebe a resposta num comentário,
+# a issue fecha sozinha e o comando entra no terminal do README.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: hud
+  cancel-in-progress: false
+
+jobs:
+  responder:
+    # startsWith não diferencia maiúsculas: pega "kai:", "KAI:", "Kai,"...
+    if: startsWith(github.event.issue.title, 'kai')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Trazer o estado atual
+        run: |
+          mkdir -p dist
+          if git ls-remote --exit-code --heads origin output > /dev/null; then
+            git fetch --depth 1 origin output
+            git archive origin/output | tar -x -C dist
+          fi
+
+      # o título da issue é lido do arquivo do evento dentro do script, nunca interpolado aqui
+      - name: Responder
+        run: node scripts/kai.mjs --log dist/comandos.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Redesenhar os painéis
+        run: node scripts/hud.mjs --usuario "${{ github.repository_owner }}" --saida dist --log dist/comandos.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar no ramo output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          build_dir: dist
+          target_branch: output
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

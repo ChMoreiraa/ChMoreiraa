@@ -1,0 +1,23 @@
+{
+  "repositorio": "ChMoreiraa/ChMoreiraa",
+  "cargo": "Engenheiro de IA · Controller Automotive · São José dos Campos/SP",
+  "ocultar": ["Isabelly", "Isabelly-meu-amor"],
+  "arsenal": [
+    { "mark": "I", "nome": "Ombuds Guardian", "classificado": true, "resumo": "Ouvidoria para vistoria: denúncias, prazos, NFS-e e MFA por empresa.", "stack": "Spring Boot · PostgreSQL · React", "glifo": "escudo" },
+    { "mark": "II", "nome": "VeroCar", "classificado": true, "resumo": "Marketplace de veículos: antifraude, vistoria e compra assistida.", "stack": "React 19 · TanStack · Supabase", "glifo": "carro" },
+    { "mark": "III", "nome": "LibrasFlow", "repo": "LibrasFloww", "resumo": "Lê o alfabeto de Libras pela webcam e forma palavras ao vivo.", "stack": "Python · OpenCV · MediaPipe", "glifo": "mao" },
+    { "mark": "IV", "nome": "Barbú", "repo": "Barbearia_Barbu", "resumo": "Agenda de barbearia: barbeiro, horário, fidelidade e lembretes.", "stack": "Flutter · Dart · Firebase", "glifo": "tesoura", "linguagem": ["Dart", "#00B4AB"] },
+    { "mark": "V", "nome": "CEPFlow", "repo": "CEPFlow---API", "resumo": "API REST que consulta e valida endereços pelo CEP, com testes.", "stack": "FastAPI · Pydantic · Docker", "glifo": "pino" }
+  ],
+  "canais": [
+    { "id": "linkedin", "rotulo": "LinkedIn", "url": "https://www.linkedin.com/in/carlos-henrique-moreira-gon%C3%A7alves-b2720b323/" },
+    { "id": "email", "rotulo": "E-mail", "url": "mailto:ch.moreiragoncalves26@gmail.com" }
+  ],
+  "sistemas": [
+    { "grupo": "Linguagens", "itens": [["Python", "#4b8bbe", "python"], ["Java", "#f89820", "java"], ["JavaScript", "#f7df1e", "js"], ["TypeScript", "#3178c6", "ts"]] },
+    { "grupo": "Back-end e dados", "itens": [["Spring Boot", "#6db33f", "spring"], ["FastAPI", "#05998b", "fastapi"], ["Node.js", "#5fa04e", "nodejs"], ["PostgreSQL", "#4f7bd9", "postgres"], ["Supabase", "#3ecf8e", "supabase"], ["Flyway", "#e0353a", "flyway"], ["Hibernate", "#bcae79", "hibernate"], ["Testcontainers", "#3dd5c4", "testcontainers"]] },
+    { "grupo": "Front-end", "itens": [["React", "#61dafb", "react"], ["Vite", "#bd34fe", "vite"], ["Tailwind", "#38bdf8", "tailwind"], ["HTML", "#e34f26", "html"], ["CSS", "#2965f1", "css"]] },
+    { "grupo": "Infra e ferramentas", "itens": [["Docker", "#2496ed", "docker"], ["GitHub Actions", "#2088ff", "githubactions"], ["Git", "#f05032", "git"], ["GitHub", "#f0f6fc", "github"], ["PowerShell", "#5391fe", "powershell"]] },
+    { "grupo": "IA e automação", "itens": [["Claude Code", "#d97757", "claude"], ["n8n", "#ea4b71", "n8n"]] }
+  ]
+}

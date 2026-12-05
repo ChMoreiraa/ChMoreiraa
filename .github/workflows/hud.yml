@@ -1,0 +1,61 @@
+name: CHM//OS · varredura
+
+# Redesenha os painéis do README e a frota do Galaga com os dados do momento e publica no ramo `output`.
+# A placa do portfólio (assets/placa-*.svg) é estática: muda só quando alguém roda scripts/placa.mjs.
+# O README aponta para os SVGs desse ramo, então o main não recebe um commit por hora.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hud
+  cancel-in-progress: false
+
+jobs:
+  varredura:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Trazer o estado atual (registro do K.A.I.)
+        run: |
+          mkdir -p dist
+          if git ls-remote --exit-code --heads origin output > /dev/null; then
+            git fetch --depth 1 origin output
+            git archive origin/output | tar -x -C dist
+          fi
+
+      - name: Desenhar os painéis
+        run: node scripts/hud.mjs --usuario "${{ github.repository_owner }}" --saida dist --log dist/comandos.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # a frota do Galaga: cada inimigo abatido vira um dia do gráfico de contribuições
+      - name: Desenhar a frota
+        run: node scripts/frota.mjs --usuario "${{ github.repository_owner }}" --saida dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # a centopeia, animação anterior, guardada para voltar (troque "frota-" por "centopeia-" no README)
+      - name: Desenhar a centopeia (reserva)
+        run: node scripts/centopeia.mjs --usuario "${{ github.repository_owner }}" --saida dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar no ramo output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          build_dir: dist
+          target_branch: output
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
