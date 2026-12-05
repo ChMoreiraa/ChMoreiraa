@@ -6,81 +6,9 @@
 
 import { mkdir, writeFile } from "node:fs/promises";
 
-// Mascote do site: cabeça branca arredondada, visor preto, orelhas com anel de luz lilás, antena
-// com bolinha, corpo de ovo com anel no peito. Os olhos e os braços são desenhados à parte.
-const CORPO = [
-  "...........ll...........",
-  "..........lLLl..........",
-  "...........DD...........",
-  "......KKKKKKKKKKKK......",
-  "....KKWWCCCCCCCCCcKK....",
-  "...KWWCCCCCCCCCCCCcsK...",
-  "..KWCKKKKKKKKKKKKKKcsK..",
-  "EEKCCKVvvVVVVVVVVVKcsKEE",
-  "LEKCCKvVVVVVVVVVVVKcsKEL",
-  "LEKCCKVVVVVVVVVVVVKcsKEL",
-  "LEKCCKVVVVVVVVVVVVKcsKEL",
-  "EEKCCKVVVVVVVVVVVVKcsKEE",
-  "..KCCKKKKKKKKKKKKKKcsK..",
-  "..KcCCCCCCCCCCCCCCCcsK..",
-  "...KscccccccccccccsK....",
-  "....KKKKKKKKKKKKKKKK....",
-  "..........KDDK..........",
-  ".......KKKKKKKKKK.......",
-  ".....KKWCCCCCCCcsKK.....",
-  "....KWCCCCCLLCCCCcsK....",
-  "...KWCCCCCLggLCCCCcsK...",
-  "...KWCCCCCLggLCCCCcsK...",
-  "....KCCCCCCLLCCCCcsK....",
-  "....KCCCCCCCCCCCCcsK....",
-  "....KcCCCCCCCCCCCcsK....",
-  ".....KccCCCCCCCccsK.....",
-  "......KsccccccccsK......",
-  ".......KKKKKKKKKK.......",
-];
-// braço que segura o cabo (lado direito); o cabo passa pelo meio da mão, na coluna 23
-const BRACO_PLACA = {
-  col: 19,
-  lin: 11,
-  desenho: [
-    "...KKK.",
-    "..KWCCK",
-    "..KCCcK",
-    "..KCccK",
-    "...KKK.",
-    "..KCcK.",
-    "..KCcK.",
-    ".KCcK..",
-    "KDDK...",
-  ],
-};
-// braço livre (lado esquerdo), parado para baixo; gira no ombro para acenar
-const BRACO_ACENO = {
-  col: 0,
-  lin: 18,
-  desenho: [
-    "...KK",
-    "..KDK",
-    ".KCCK",
-    ".KCcK",
-    ".KCcK",
-    "KCCCK",
-    "KWCcK",
-    "KCccK",
-    ".KKK.",
-  ],
-};
-// olhos no visor: normal (cápsula), olhando para a placa (um pixel acima) e feliz (^ ^)
-const OLHOS = {
-  normal: [[8, 8, "l"], [9, 8, "L"], [8, 9, "L"], [9, 9, "L"], [8, 10, "L"], [9, 10, "L"], [14, 8, "l"], [15, 8, "L"], [14, 9, "L"], [15, 9, "L"], [14, 10, "L"], [15, 10, "L"]],
-  feliz: [[8, 8, "L"], [9, 8, "L"], [7, 9, "L"], [10, 9, "L"], [7, 10, "L"], [10, 10, "L"], [14, 8, "L"], [15, 8, "L"], [13, 9, "L"], [16, 9, "L"], [13, 10, "L"], [16, 10, "L"]],
-};
-OLHOS.cima = OLHOS.normal.map(([x, y, c]) => [x + 1, y - 1, c]);
+// O desenho do robô (o mesmo do K.A.I. nos painéis do HUD) mora em robo.mjs.
+import { CORPO, BRACO_PLACA, BRACO_ACENO, OLHOS, COR } from "./robo.mjs";
 
-const COR = {
-  K: "#0d0b14", W: "#ffffff", C: "#ECE9F4", c: "#c9c4d8", s: "#9f98b5", V: "#07060C", v: "#2c2742",
-  E: "#1B1926", D: "#2a2738", L: "#C9BBFF", l: "#F4F0FF", g: "#8f7ff0",
-};
 const PX = 3;
 
 const TEMAS = {
@@ -129,7 +57,7 @@ function gerar(tema) {
   const mono = `font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace"`;
   const sans = `font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"`;
   const centroOlhos = `${11.5 * PX}px ${9 * PX}px`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Robô do meu portfólio segurando uma placa: meu portfólio">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="K.A.I., o robô da oficina, segurando uma placa: meu portfólio">
 <defs>
 <filter id="brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="brilhoFino" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
