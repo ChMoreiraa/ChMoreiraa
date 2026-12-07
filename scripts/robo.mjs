@@ -106,8 +106,12 @@ const pontos = (lista, px) => lista.map(([x, y, c]) => `<rect x="${x * px}" y="$
  *   px     tamanho do pixel
  *   aceno  acena com a mão esquerda no meio do ciclo
  *   ciclo  duração do roteiro (pisca, olha para cima, sorri)
+ *   braco  ângulo fixo do braço esquerdo (90 = erguido, apontando para a esquerda), no lugar do aceno
+ *   naMao  ferramenta na mão esquerda: retângulos [x, y, largura, altura, cor] em pixels do robô,
+ *          desenhados com o braço para baixo (eles giram junto com o braço)
+ * naPosicao(x, y) converte um ponto da mão (em pixels do robô) para as coordenadas do painel.
  */
-export function desenharRobo({ px = 5, x = 0, y = 0, aceno = false, ciclo = 8 } = {}) {
+export function desenharRobo({ px = 5, x = 0, y = 0, aceno = false, ciclo = 8, braco = null, naMao = [] } = {}) {
   const pct = (t) => `${+((t / ciclo) * 100).toFixed(2)}%`;
   const quadros = (paradas) => paradas.map(([t, r]) => `${pct(t)}{${r}}`).join("");
   const corpo = pixels(CORPO, px, 0, 0, { L: "luz", l: "luz", g: "miolo", v: "reflexo" });
@@ -136,13 +140,22 @@ export function desenharRobo({ px = 5, x = 0, y = 0, aceno = false, ciclo = 8 } 
 @media (prefers-reduced-motion:reduce){.rb-cima,.rb-feliz{opacity:0}}`;
   const defs = `<filter id="rbBrilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${r2(px * 0.37)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="rbBrilhoFino" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${r2(px * 0.17)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  const piv = [(BRACO_ACENO.col + 3.5) * px, (BRACO_ACENO.lin + 1.5) * px];
+  const ferramenta = naMao.map(([fx, fy, fw, fh, cor]) => `<rect x="${r2(fx * px)}" y="${r2(fy * px)}" width="${r2(fw * px)}" height="${r2(fh * px)}" fill="${cor}"/>`).join("");
+  const bracoEsq = braco != null
+    ? `<g transform="rotate(${braco} ${piv[0]} ${piv[1]})">${ferramenta}${esq}</g>`
+    : `<g${aceno ? ` class="rb-aceno"` : ""}>${esq}</g>`;
+  const naPosicao = (cx, cy) => {
+    const a = ((braco ?? 0) * Math.PI) / 180, dx = cx * px - piv[0], dy = cy * px - piv[1];
+    return [r2(x + piv[0] + dx * Math.cos(a) - dy * Math.sin(a)), r2(y + piv[1] + dx * Math.sin(a) + dy * Math.cos(a))];
+  };
   const svg = `<defs>${defs}</defs>
 <g transform="translate(${x} ${y})" shape-rendering="crispEdges"><g class="rb-respira">
-<g${aceno ? ` class="rb-aceno"` : ""}>${esq}</g>${dir}
+${bracoEsq}${dir}
 ${corpo.base}<g class="rb-reflexo">${corpo.reflexo}</g><g class="rb-miolo" filter="url(#rbBrilho)">${corpo.miolo}</g><g class="rb-luz" filter="url(#rbBrilho)">${corpo.luz}</g>
 <g filter="url(#rbBrilhoFino)"><g class="rb-olho">${pontos(OLHOS.normal, px)}</g><g class="rb-cima" style="opacity:0">${pontos(OLHOS.cima, px)}</g><g class="rb-feliz" style="opacity:0">${pontos(OLHOS.feliz, px)}</g></g>
 </g></g>`;
-  return { svg, css, largura: LARGURA * px, altura: ALTURA * px };
+  return { svg, css, x, y, largura: LARGURA * px, altura: ALTURA * px, naPosicao };
 }
 
 function r2(n) { return Math.round(n * 100) / 100; }
