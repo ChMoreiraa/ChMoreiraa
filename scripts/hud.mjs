@@ -7,6 +7,10 @@
 //   mark-1..5.svg    arsenal: um projeto por "armadura" (os mesmos do README do perfil)
 //   terminal.svg     registro dos comandos que os visitantes mandaram ao K.A.I. pelas issues
 //   canal-*.svg      botões de contato
+//   estacao-1..7.svg a linha de montagem: em cada seção do README o K.A.I. solda uma peça da armadura
+//   armadura.svg     a armadura completa, ligando peça por peça (desenho em scripts/armadura.mjs)
+//
+// Cada um sai também em versão clara (nome-light.svg), que o README usa no tema claro do GitHub.
 //
 // Se alguém acionou "kai: protocolo festa" na última hora, tudo sai em dourado e vermelho, com confete.
 //
@@ -21,6 +25,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { carregarUsuario, resumir, vitrine, maisQuente, horaBrasilia, saudacao, quandoFoi } from "./dados.mjs";
 import { desenharRobo } from "./robo.mjs";
+import { ORDEM, PECAS, CSS_ARMADURA, defsArmadura, desenharArmadura, desenharPeca } from "./armadura.mjs";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => {
@@ -44,12 +49,26 @@ const d = resumir(user, config, agora);
 
 // ---------- paleta e utilitários ----------
 
-const C = festa
-  ? { fundo1: "#140804", fundo2: "#070302", holo: "#ffc451", fraco: "#9c6a1e", linha: "rgba(255,196,81,.35)", grade: "rgba(255,196,81,.06)",
-      acento: "#ff4b3a", branco: "#fff6e4", texto: "#f1d9b0", alerta: "#ff4b3a", nucleo: "#fff1c9", metal: "#2a1408" }
-  // roxo do perfil (o mesmo do robô e da frota), com ciano de destaque, como a segunda nave
-  : { fundo1: "#141022", fundo2: "#07060d", holo: "#a78bfa", fraco: "#6e5daa", linha: "rgba(167,139,250,.38)", grade: "rgba(167,139,250,.07)",
-      acento: "#67e8f9", branco: "#f5f2ff", texto: "#c3b8e6", alerta: "#ff4d6d", nucleo: "#f4f0ff", metal: "#1d1733" };
+// Cada painel sai em dois temas: escuro (nome.svg) e claro (nome-light.svg). O README escolhe pelo
+// tema de quem visita, com <picture>. O fundo do GitHub não muda, então o roxo vem dos painéis.
+// sobre = cor do número em cima do miolo claro do reator; placa1/2 e visor = a armadura.
+const PALETAS = {
+  // roxo do perfil (o mesmo do robô e da frota), num tom que aparece sobre o fundo do GitHub, com ciano de destaque
+  escuro: { fundo1: "#2a1d5c", fundo2: "#160f33", holo: "#b9a2ff", fraco: "#8a78cc", linha: "rgba(185,162,255,.42)", grade: "rgba(185,162,255,.10)", grade2: "rgba(185,162,255,.2)",
+    acento: "#67e8f9", branco: "#f7f4ff", texto: "#d2c8f2", alerta: "#ff6b85", nucleo: "#f4f0ff", metal: "#140d30", sobre: "#160f33",
+    placa1: "#5b47b0", placa2: "#2a1d5c", visor: "#07060c" },
+  // lilás claro, para quem usa o GitHub no tema claro
+  claro: { fundo1: "#f6f2ff", fundo2: "#e5dbff", holo: "#6d4fd8", fraco: "#8d7cc9", linha: "rgba(109,79,216,.42)", grade: "rgba(109,79,216,.09)", grade2: "rgba(109,79,216,.18)",
+    acento: "#0b8fa6", branco: "#1b1340", texto: "#3b3169", alerta: "#d6284a", nucleo: "#ffffff", metal: "#d8cdfa", sobre: "#1b1340",
+    placa1: "#ffffff", placa2: "#cfc2fb", visor: "#1b1340" },
+  festaEscuro: { fundo1: "#2a1508", fundo2: "#120803", holo: "#ffc451", fraco: "#b07a26", linha: "rgba(255,196,81,.38)", grade: "rgba(255,196,81,.08)", grade2: "rgba(255,196,81,.17)",
+    acento: "#ff4b3a", branco: "#fff6e4", texto: "#f1d9b0", alerta: "#ff4b3a", nucleo: "#fff1c9", metal: "#1c0d04", sobre: "#120803",
+    placa1: "#a8661c", placa2: "#4a2508", visor: "#120803" },
+  festaClaro: { fundo1: "#fffaf0", fundo2: "#ffe9c2", holo: "#b06d12", fraco: "#c49352", linha: "rgba(176,109,18,.42)", grade: "rgba(176,109,18,.09)", grade2: "rgba(176,109,18,.18)",
+    acento: "#d63a2a", branco: "#3a2208", texto: "#5c3d14", alerta: "#d63a2a", nucleo: "#ffffff", metal: "#f3dcae", sobre: "#3a2208",
+    placa1: "#ffffff", placa2: "#f5cf8a", visor: "#3a2208" },
+};
+let C;
 const projetos = vitrine(d, config);
 const quente = maisQuente(projetos);
 
@@ -95,7 +114,8 @@ text{font-family:${SANS}}
 // Toda animação de entrada parte do estado escondido só no keyframe "from" (fill both):
 // onde a animação não roda, o painel aparece completo em vez de vazio.
 
-function painel(w, h, corpo, { css = "", id = "p" } = {}) {
+// conector: o encaixe no meio da borda de cima e de baixo, como as ligações de uma prancha técnica
+function painel(w, h, corpo, { css = "", id = "p", conector = true } = {}) {
   const canto = (x, y, sx, sy) => `<path d="M${x} ${y + sy * 18}V${y}H${x + sx * 18}" fill="none" stroke="${C.holo}" stroke-width="2"/>`;
   const confete = festa ? confetes(w, h, id) : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">
@@ -103,6 +123,7 @@ function painel(w, h, corpo, { css = "", id = "p" } = {}) {
 <defs>
 <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.fundo1}"/><stop offset="1" stop-color="${C.fundo2}"/></linearGradient>
 <pattern id="${id}g" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="${C.grade}"/></pattern>
+<pattern id="${id}G" width="110" height="110" patternUnits="userSpaceOnUse"><path d="M110 0H0V110" fill="none" stroke="${C.grade2}"/></pattern>
 <radialGradient id="${id}n"><stop offset="0" stop-color="${C.nucleo}"/><stop offset=".45" stop-color="${C.holo}"/><stop offset="1" stop-color="${C.holo}" stop-opacity="0"/></radialGradient>
 <radialGradient id="${id}h"><stop offset="0" stop-color="${C.holo}" stop-opacity=".28"/><stop offset="1" stop-color="${C.holo}" stop-opacity="0"/></radialGradient>
 <clipPath id="${id}c"><rect width="${w}" height="${h}" rx="16"/></clipPath>
@@ -110,11 +131,13 @@ function painel(w, h, corpo, { css = "", id = "p" } = {}) {
 <g clip-path="url(#${id}c)">
 <rect width="${w}" height="${h}" fill="url(#${id}f)"/>
 <rect width="${w}" height="${h}" fill="url(#${id}g)"/>
+<rect width="${w}" height="${h}" fill="url(#${id}G)"/>
 ${corpo}
 ${confete}
 </g>
 <rect x=".75" y=".75" width="${w - 1.5}" height="${h - 1.5}" rx="16" fill="none" stroke="${C.linha}" stroke-width="1.5"/>
 ${canto(10, 10, 1, 1)}${canto(w - 10, 10, -1, 1)}${canto(10, h - 10, 1, -1)}${canto(w - 10, h - 10, -1, -1)}
+${conector ? `<path d="M${w / 2} 0V7M${w / 2} ${h}V${h - 7}" stroke="${C.holo}" stroke-width="2"/><circle cx="${w / 2}" cy="8" r="2.5" fill="${C.holo}"/><circle cx="${w / 2}" cy="${h - 8}" r="2.5" fill="${C.holo}"/>` : ""}
 </svg>`;
 }
 
@@ -229,7 +252,7 @@ function nucleo() {
 
   return painel(880, 380, `
 ${reator(cx, cy, 116, "n", aneis)}
-<text x="${cx}" y="${cy + 6}" font-size="${fmt(d.total).length > 3 ? 24 : 32}" font-weight="800" fill="${C.fundo2}" text-anchor="middle">${fmt(d.total)}</text>
+<text x="${cx}" y="${cy + 6}" font-size="${fmt(d.total).length > 3 ? 24 : 32}" font-weight="800" fill="${C.sobre}" text-anchor="middle">${fmt(d.total)}</text>
 <text class="m" x="${cx}" y="${cy + 168}" font-size="11" fill="${C.texto}" text-anchor="middle">contribuições nos últimos 12 meses</text>
 <text x="400" y="50" font-size="20" font-weight="700" fill="${C.branco}">Núcleo de energia</text>
 <text class="m" x="400" y="70" font-size="12" fill="${C.fraco}">anel: linguagens dos repositórios públicos · centro: contribuições</text>
@@ -339,7 +362,7 @@ ${resumo}
 <text class="m" x="20" y="164" font-size="10.5" fill="${C.fraco}">STATUS <tspan fill="${status[1]}" font-weight="700">■ ${status[0]}</tspan></text>
 <text class="m" x="20" y="184" font-size="10.5" fill="${C.fraco}">ÚLT. VOO <tspan fill="${C.texto}">${esc(voo)}</tspan></text>
 ${carimbo}
-`, { id: `k${i}` });
+`, { id: `k${i}`, conector: false });
 }
 
 // ---------- 5. terminal ----------
@@ -415,7 +438,162 @@ function sistemas() {
 ${partes.join("")}
 `, { id: "s", css: `.varre{animation-name:varreS}@keyframes varreS{from{transform:translateY(0)}to{transform:translateY(${h}px)}}` });
 }
-// ---------- 7. canais ----------
+// ---------- 7. estações da oficina (uma por seção do README: o K.A.I. solda uma peça da armadura) ----------
+
+const TOCHA = [[1.25, 24.5, 2.5, 7, "#4a4360"], [1.25, 24.5, 2.5, 1, "#0d0b14"], [1.75, 31.5, 1.5, 3, "#c9c4d8"], [2, 34.5, 1, 0.7, "#67e8f9"]];
+const SCANNER = [[0.25, 24, 4.5, 5, "#2a2738"], [1, 29, 3, 3, "#4a4360"], [1.25, 32, 2.5, 1, "#67e8f9"]];
+
+function estacoes() {
+  const modulos = (config.sistemas ?? []).reduce((s, g) => s + g.itens.length, 0);
+  return [
+    { peca: null, titulo: "Projeto da armadura", desc: "leitura do piloto · planta liberada", agindo: "ESCANEANDO", feito: "PLANTA PRONTA" },
+    { peca: "bracos", titulo: "Braços", desc: "manoplas: cada projeto vira um mark" },
+    { peca: "peitoral", titulo: "Peitoral", desc: `blindagem com ${modulos} módulos encaixados` },
+    { peca: "reator", titulo: "Reator", desc: `alimentado por ${fmt(d.total)} contribuições` },
+    { peca: "capacete", titulo: "Capacete", desc: "visor com os sensores do radar" },
+    { peca: "pernas", titulo: "Pernas e propulsores", desc: "teste de voo: piloto ocupado", feito: "TESTE ADIADO", corFeito: C.alerta },
+    { peca: "ombros", titulo: "Ombreiras", desc: "antenas do canal de voz do K.A.I." },
+  ];
+}
+
+function estacao(n) {
+  const lista = estacoes(), e = lista[n - 1], total = lista.length, id = `e${n}`;
+  const W = 880, H = 160, SOLDA = 3; // em SOLDA segundos a peça termina de soldar
+  const idx = e.peca ? ORDEM.indexOf(e.peca) : -1;
+
+  // à esquerda, a armadura inteira em miniatura: o que já foi montado, a peça da vez e o resto na planta
+  const estados = Object.fromEntries(ORDEM.map((p, i) => [p, i < idx ? "pronta" : i === idx ? "agora" : "falta"]));
+  const mini = `<g transform="translate(95 13) scale(.33)">${desenharArmadura(C, id, estados, { [e.peca]: SOLDA })}</g>`;
+
+  // no meio, a bancada: a peça ampliada (ou a planta inteira) e o K.A.I. trabalhando nela
+  let bancada, ponta, rb, rotulo;
+  if (!e.peca) {
+    const todas = Object.fromEntries(ORDEM.map((p) => [p, "planta"]));
+    ponta = [384, 92];
+    rb = desenharRobo({ px: 3, x: 0, y: 0, braco: 90, naMao: SCANNER, ciclo: 7 });
+    const [tx, ty] = rb.naPosicao(2.5, 33);
+    rb = desenharRobo({ px: 3, x: ponta[0] - tx, y: ponta[1] - ty, braco: 90, naMao: SCANNER, ciclo: 7 });
+    bancada = `
+<g transform="translate(318 38) scale(.265)">${desenharArmadura(C, id, todas)}</g>
+<path class="feixe" d="M${ponta[0]} ${ponta[1]}L350 40V146Z" fill="${C.acento}" opacity=".08"/>
+<rect class="scan" x="282" y="38" width="72" height="2" fill="${C.acento}" filter="url(#${id}gl)"/>`;
+    rotulo = "PLANTA · VISTA FRONTAL";
+  } else {
+    const p = PECAS[e.peca];
+    const [x0, y0, x1, y1] = p.caixa;
+    const deitada = p.par && y1 - y0 > 2 * (x1 - x0); // braço e perna deitados na bancada
+    const [w, h] = deitada ? [y1 - y0, x1 - x0] : [x1 - x0, y1 - y0];
+    const s = Math.min(230 / w, 100 / h, 3);
+    const cx = 318, cy = 90;
+    const giro = deitada ? ` rotate(-90)` : "";
+    ponta = [r1(cx + (w * s) / 2 + 8), cy];
+    rb = desenharRobo({ px: 3, x: 0, y: 0, braco: 90, naMao: TOCHA, ciclo: 7 });
+    const [tx, ty] = rb.naPosicao(2.5, 35.2);
+    rb = desenharRobo({ px: 3, x: r1(ponta[0] - tx), y: r1(ponta[1] - ty), braco: 90, naMao: TOCHA, ciclo: 7 });
+    const base = r1(cy + (h * s) / 2 + 9);
+    const cota = base < 150
+      ? `<path d="M${r1(cx - (w * s) / 2)} ${base}H${r1(cx + (w * s) / 2)}M${r1(cx - (w * s) / 2)} ${base - 4}V${base + 4}M${r1(cx + (w * s) / 2)} ${base - 4}V${base + 4}" stroke="${C.fraco}" stroke-width="1"/>`
+      : "";
+    bancada = `
+<g transform="translate(${cx} ${cy}) scale(${r1(s * 100) / 100})${giro} translate(${-(x0 + x1) / 2} ${-(y0 + y1) / 2})">${desenharPeca(C, id, e.peca, "agora", SOLDA)}</g>
+${cota}`;
+    rotulo = `VISTA AMPLIADA · PEÇA ${String(idx + 1).padStart(2, "0")}${p.par ? " · ×2" : ""}`;
+  }
+
+  // faíscas na ponta da ferramenta enquanto solda (ou o pulso do scanner)
+  const [fx, fy] = ponta;
+  let cssFaiscas = "";
+  const faiscas = Array.from({ length: 12 }, (_, k) => {
+    const ang = ((140 + k * 22) * Math.PI) / 180, dist = 16 + ((k * 7) % 14);
+    const dx = r1(Math.cos(ang) * dist), dy = r1(Math.sin(ang) * dist + 8);
+    cssFaiscas += `@keyframes fa${k}{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(${dx}px,${dy}px)}}.fa${k}{animation-name:fa${k}}`;
+    return `<circle class="fa fa${k}" cx="${fx}" cy="${fy}" r="${k % 3 ? 1.7 : 2.4}" fill="${k % 2 ? C.acento : "#fff3b0"}" style="animation-delay:${r1(0.4 + k * 0.045)}s"/>`;
+  }).join("");
+  const brasa = e.peca ? `<circle class="brasa" cx="${fx}" cy="${fy}" r="5" fill="#fffbe6" filter="url(#${id}gl)"/>${faiscas}` : "";
+
+  // à direita, o carimbo da prancha: estação, nome da peça e o andamento
+  const quadrados = Array.from({ length: total }, (_, k) => `<rect x="${762 + k * 12}" y="29" width="8" height="8" rx="1.5" fill="${k < n ? C.holo : "none"}" stroke="${C.holo}" stroke-opacity="${k < n ? 1 : 0.5}"/>`).join("");
+  const agindo = e.agindo ?? "SOLDANDO", feito = e.feito ?? "PEÇA INSTALADA";
+  const carimbo = `
+<rect x="600" y="18" width="260" height="124" rx="6" fill="${C.fundo2}" fill-opacity=".55" stroke="${C.linha}"/>
+<text class="m" x="614" y="37" font-size="11" font-weight="700" fill="${C.acento}" letter-spacing="1">ESTAÇÃO ${String(n).padStart(2, "0")}/${String(total).padStart(2, "0")}</text>
+${quadrados}
+<path d="M600 48H860M600 110H860" stroke="${C.linha}"/>
+<text x="614" y="78" font-size="${e.titulo.length > 14 ? 20 : 23}" font-weight="700" fill="${C.branco}">${esc(e.titulo)}</text>
+<text x="614" y="99" font-size="12" fill="${C.texto}">${esc(e.desc)}</text>
+<text class="m agindo" x="614" y="131" font-size="11" font-weight="700" fill="${C.acento}">${agindo}…</text>
+<rect x="736" y="123" width="110" height="7" rx="3.5" fill="${C.metal}"/>
+<rect class="barra" x="736" y="123" width="110" height="7" rx="3.5" fill="${C.acento}" style="animation-delay:.3s;animation-duration:${SOLDA - 0.3}s;animation-timing-function:linear"/>
+<text class="m feito" x="614" y="131" font-size="11" font-weight="700" fill="${e.corFeito ?? C.holo}">${feito} ✓</text>`;
+
+  return painel(W, H, `
+<defs>${defsArmadura(C, id)}</defs>
+${mini}
+<path d="M182 22V138" stroke="${C.linha}" stroke-dasharray="2 5"/>
+<text class="m" x="196" y="30" font-size="9.5" fill="${C.fraco}" letter-spacing=".5">${rotulo}</text>
+${bancada}
+<ellipse cx="${r1(rb.x + rb.largura / 2)}" cy="${r1(rb.y + rb.altura + 3)}" rx="30" ry="4" fill="${C.holo}" opacity=".25"/>
+${rb.svg}
+${brasa}
+${carimbo}
+`, { id, css: `${CSS_ARMADURA}${rb.css}${cssFaiscas}
+.fa{opacity:0;animation-duration:.55s;animation-timing-function:ease-out;animation-iteration-count:${Math.round((SOLDA - 0.4) / 0.55)};animation-fill-mode:forwards}
+.brasa{opacity:0;animation:brasa .12s steps(2) .4s ${Math.round((SOLDA - 0.4) / 0.12)} forwards}
+@keyframes brasa{0%{opacity:1}50%{opacity:.35}100%{opacity:0}}
+.agindo{opacity:0;animation:agindo ${SOLDA}s linear forwards}
+@keyframes agindo{0%,96%{opacity:1}100%{opacity:0}}
+.feito{animation:surge .5s ease-out ${SOLDA}s both}
+.scan{animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(108px)}}
+.feixe{animation:pulsa 1.3s ease-in-out infinite}` });
+}
+
+// ---------- 8. armadura montada (o fim da linha de montagem) ----------
+
+function montagem() {
+  const id = "am", W = 880, H = 470, ax = 250, ay = 32;
+  const estados = Object.fromEntries(ORDEM.map((p) => [p, "pronta"]));
+  // liga peça por peça, na ordem em que foram montadas
+  const em = Object.fromEntries(ORDEM.map((p, i) => [p, r1(0.3 + i * 0.35)]));
+  const rotulos = [
+    ["capacete", [32, 40], "estação 05 · Radar"],
+    ["ombros", [84, 100], "estação 07 · K.A.I."],
+    ["reator", [16, 124], "estação 04 · Núcleo"],
+    ["peitoral", [48, 168], "estação 03 · Sistemas"],
+    ["bracos", [96, 232], "estação 02 · Arsenal"],
+    ["pernas", [30, 344], "estação 06 · Intervalo"],
+  ];
+  // as linhas passam atrás da armadura; o ponto de encaixe e o texto ficam na frente
+  const linhas = [], chamadas = rotulos.map(([p, [px_, py_], onde], i) => {
+    const x = ax + px_, y = ay + py_, ly = 112 + i * 50, atraso = r1(2.6 + i * 0.15);
+    linhas.push(`<path class="surge" style="animation-delay:${atraso}s" d="M${x} ${y}H${Math.max(x + 14, 372)}L${430} ${ly - 4}H${444}" fill="none" stroke="${C.linha}" stroke-width="1.2"/>`);
+    return `<g class="surge" style="animation-delay:${atraso}s">
+<circle cx="${x}" cy="${y}" r="3" fill="${C.acento}"/>
+<text x="452" y="${ly}" font-size="15" font-weight="700" fill="${C.branco}">${esc(PECAS[p].nome)}${PECAS[p].par ? ` <tspan class="m" font-size="11" font-weight="400" fill="${C.fraco}">×2</tspan>` : ""}</text>
+<text class="m" x="452" y="${ly + 17}" font-size="11" fill="${C.texto}">${esc(onde)}</text></g>`;
+  }).join("");
+  const rb = desenharRobo({ px: 4, x: 44, y: 326, aceno: true, ciclo: 8 });
+  return painel(W, H, `
+<defs>${defsArmadura(C, id)}</defs>
+<circle cx="${ax}" cy="${ay + 205}" r="190" fill="url(#${id}h)" class="pulsa"/>
+<circle class="gira l" cx="${ax}" cy="${ay + 205}" r="176" fill="none" stroke="${C.holo}" stroke-width="1" stroke-dasharray="2 7" opacity=".6"/>
+<circle class="gira r" cx="${ax}" cy="${ay + 205}" r="160" fill="none" stroke="${C.holo}" stroke-width="1.5" stroke-dasharray="44 16 6 16" opacity=".35"/>
+<ellipse class="pulsa" cx="${ax}" cy="${ay + 426}" rx="96" ry="11" fill="none" stroke="${C.holo}" stroke-width="2"/>
+<ellipse cx="${ax}" cy="${ay + 426}" rx="64" ry="6" fill="${C.holo}" opacity=".3"/>
+${linhas.join("")}
+<g transform="translate(${ax} ${ay})">${desenharArmadura(C, id, estados, em)}</g>
+${chamadas}
+<text x="452" y="52" font-size="22" font-weight="700" fill="${C.branco}">Armadura montada</text>
+<text class="m" x="452" y="74" font-size="11.5" fill="${C.fraco}">CHM-01 · 6 peças · 7 estações · piloto ${esc(d.nome.split(" ")[0])}</text>
+<path d="M452 88H850" stroke="${C.linha}"/>
+<path d="M452 418H850" stroke="${C.linha}"/>
+<text class="m surge" x="452" y="440" font-size="11.5" font-weight="700" fill="${C.acento}" style="animation-delay:3.6s"><tspan class="pisca">●</tspan> TODOS OS SISTEMAS DA ARMADURA ONLINE</text>
+${rb.svg}
+<text class="m surge" x="${44 + rb.largura / 2}" y="${326 - 12}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${C.acento}" style="animation-delay:3.2s">pronta, piloto.</text>
+`, { id, css: `${CSS_ARMADURA}${rb.css}` });
+}
+
+// ---------- 9. canais ----------
 
 function canal(c, i) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="44" viewBox="0 0 200 44" role="img">
@@ -431,14 +609,21 @@ function canal(c, i) {
 // ---------- gravar ----------
 
 await mkdir(saida, { recursive: true });
-const arquivos = {
-  "hud-boot.svg": abertura(),
-  "nucleo.svg": nucleo(),
-  "radar.svg": radar(),
-  "terminal.svg": terminal(),
-  "sistemas.svg": sistemas(),
-};
-config.arsenal.forEach((item, i) => (arquivos[`mark-${i + 1}.svg`] = mark(item, i)));
-(config.canais ?? []).forEach((c, i) => (arquivos[`canal-${c.id}.svg`] = canal(c, i)));
-for (const [nome, svg] of Object.entries(arquivos)) await writeFile(join(saida, nome), svg);
-console.log(`CHM//OS: ${Object.keys(arquivos).length} painéis em ${saida}${festa ? " (protocolo festa)" : ""}`);
+let gravados = 0;
+for (const [tema, sufixo] of [["escuro", ""], ["claro", "-light"]]) {
+  C = PALETAS[festa ? (tema === "escuro" ? "festaEscuro" : "festaClaro") : tema];
+  const arquivos = {
+    "hud-boot": abertura(),
+    "nucleo": nucleo(),
+    "radar": radar(),
+    "terminal": terminal(),
+    "sistemas": sistemas(),
+    "armadura": montagem(),
+  };
+  estacoes().forEach((_, i) => (arquivos[`estacao-${i + 1}`] = estacao(i + 1)));
+  config.arsenal.forEach((item, i) => (arquivos[`mark-${i + 1}`] = mark(item, i)));
+  (config.canais ?? []).forEach((c, i) => (arquivos[`canal-${c.id}`] = canal(c, i)));
+  for (const [nome, svg] of Object.entries(arquivos)) await writeFile(join(saida, `${nome}${sufixo}.svg`), svg);
+  gravados += Object.keys(arquivos).length;
+}
+console.log(`CHM//OS: ${gravados} painéis (tema escuro e claro) em ${saida}${festa ? " (protocolo festa)" : ""}`);
