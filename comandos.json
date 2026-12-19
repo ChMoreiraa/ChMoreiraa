@@ -1,0 +1,27 @@
+{
+  "entradas": [
+    {
+      "quando": "2026-12-05T20:23:28.994Z",
+      "login": "ChMoreiraa",
+      "comando": "piada",
+      "resposta": "piada entregue (qualidade não garantida)",
+      "issue": 2
+    },
+    {
+      "quando": "2026-12-07T18:20:08.330Z",
+      "login": "ChMoreiraa",
+      "comando": "status",
+      "resposta": "relatório de status enviado",
+      "issue": 4
+    },
+    {
+      "quando": "2026-12-07T18:21:13.971Z",
+      "login": "LucasEdu07",
+      "comando": "scan",
+      "resposta": "varredura: 5 projetos no radar",
+      "issue": 5
+    }
+  ],
+  "festaAte": null,
+  "festaPor": null
+}
