@@ -11,7 +11,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: hud
+  group: perfil
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +41,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Redesenhar os painéis
-        run: node scripts/hud.mjs --usuario "${{ github.repository_owner }}" --saida dist --log dist/comandos.json
+        run: node scripts/paineis.mjs --usuario "${{ github.repository_owner }}" --saida dist --log dist/comandos.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

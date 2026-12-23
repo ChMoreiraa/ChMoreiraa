@@ -1,6 +1,6 @@
 // K.A.I. (Kernel de Assistência Inteligente): responde a quem abre uma issue com "kai: <comando>".
-// Comenta a resposta na issue, fecha a issue e anota o comando em comandos.json, que o hud.mjs
-// desenha no terminal do README. "kai: protocolo festa" deixa o painel inteiro dourado por 1 hora.
+// Comenta a resposta na issue, fecha a issue e anota o comando em comandos.json, que o paineis.mjs
+// desenha no terminal do README. "kai: protocolo festa" deixa o reator e o terminal dourados por 1 hora.
 //
 // O título e o corpo da issue são texto de estranhos: nada deles vai para o shell, e na resposta
 // só entra o comando reconhecido, nunca o texto que a pessoa escreveu.
@@ -20,7 +20,7 @@ const args = Object.fromEntries(
   }, []),
 );
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
-const config = JSON.parse(await readFile(join(raiz, "hud.config.json"), "utf8"));
+const config = JSON.parse(await readFile(join(raiz, "perfil.config.json"), "utf8"));
 const evento = JSON.parse(await readFile(args.evento ?? process.env.GITHUB_EVENT_PATH, "utf8"));
 const repo = process.env.GITHUB_REPOSITORY ?? config.repositorio;
 const issue = evento.issue;
@@ -78,25 +78,25 @@ switch (comando) {
       par("sequência atual", `${d.seqAtual} dias`),
       par("maior sequência", `${d.seqMax} dias`),
       par("linguagem dominante", lingua),
-      par("alvo mais quente", maisQuente(vitrine(d, config))?.nome ?? "—"),
+      par("projeto mais recente", maisQuente(vitrine(d, config))?.nome ?? "—"),
     ]);
     resposta = "relatório de status enviado";
     break;
   }
   case "scan": {
-    // só os projetos da vitrine (os do arsenal), nunca a lista inteira de repositórios
+    // só os projetos da vitrine (os do config), nunca a lista inteira de repositórios
     const lista = vitrine(d, config);
     const alvos = lista.map((p, i) => p.classificado
-      ? `${i + 1}. **${p.nome}** · repositório da empresa · sinal criptografado`
+      ? `${i + 1}. **${p.nome}** · repositório privado da empresa`
       : `${i + 1}. [**${p.nome}**](https://github.com/${d.login}/${p.repo}) · ${p.linguagem} · último push ${p.dias == null ? "—" : quandoFoi(p.dias)}`);
-    corpo = `📡 **Varredura completa.** ${lista.length} projetos em destaque no radar:\n\n${alvos.join("\n")}`;
-    resposta = `varredura: ${lista.length} projetos no radar`;
+    corpo = `📡 **Varredura completa.** ${lista.length} projetos em destaque:\n\n${alvos.join("\n")}`;
+    resposta = `varredura: ${lista.length} projetos em destaque`;
     break;
   }
   case "arsenal": {
-    const itens = config.arsenal.map((a) => `- **Mark ${a.mark} · ${a.nome}**: ${a.resumo} ${a.classificado ? "_(classificado: repositório da empresa)_" : `[ver projeto](https://github.com/${d.login}/${a.repo})`}`);
-    corpo = `🛠️ **Arsenal da oficina**\n\n${itens.join("\n")}`;
-    resposta = `arsenal listado: ${config.arsenal.length} marks`;
+    const itens = config.projetos.map((a) => `- **${a.nome}**: ${a.resumo} ${a.classificado ? "_(repositório privado da empresa)_" : `[ver projeto](https://github.com/${d.login}/${a.repo})`}`);
+    corpo = `🛠️ **Arsenal de projetos**\n\n${itens.join("\n")}`;
+    resposta = `arsenal listado: ${config.projetos.length} projetos`;
     break;
   }
   case "contato": {
@@ -118,17 +118,17 @@ switch (comando) {
     } else {
       log.festaAte = new Date(agora.getTime() + 3600e3).toISOString();
       log.festaPor = login;
-      corpo = `🎉 **PROTOCOLO FESTA ATIVADO.**\n\nO reator do README ficou dourado, com confete, para todo mundo que abrir a página até ${ate(new Date(log.festaAte))} (horário de Brasília). Seu nome está na faixa do painel. Leva cerca de um minuto para aparecer.`;
+      corpo = `🎉 **PROTOCOLO FESTA ATIVADO.**\n\nO reator e o terminal do README ficam dourados, com confete, para todo mundo que abrir a página até ${ate(new Date(log.festaAte))} (horário de Brasília). Seu nome aparece no terminal. Leva cerca de um minuto para aparecer.`;
       resposta = `protocolo festa ativado até ${ate(new Date(log.festaAte))}`;
     }
     break;
   }
   default:
-    corpo = `🤖 Comando não reconhecido. Eu entendo:\n\n| Comando | O que faz |\n|---|---|\n| \`kai: status\` | relatório do sistema com os números do momento |\n| \`kai: scan\` | varredura dos repositórios mais ativos |\n| \`kai: arsenal\` | lista dos projetos (marks) |\n| \`kai: contato\` | canais para falar com o humano responsável |\n| \`kai: piada\` | humor de máquina |\n| \`kai: protocolo festa\` | deixa o README dourado por 1 hora |`;
+    corpo = `🤖 Comando não reconhecido. Eu entendo:\n\n| Comando | O que faz |\n|---|---|\n| \`kai: status\` | relatório do sistema com os números do momento |\n| \`kai: scan\` | varredura dos projetos em destaque |\n| \`kai: arsenal\` | ficha de cada projeto |\n| \`kai: contato\` | canais para falar com o humano responsável |\n| \`kai: piada\` | humor de máquina |\n| \`kai: protocolo festa\` | deixa o reator e o terminal dourados por 1 hora |`;
     resposta = "lista de comandos enviada";
 }
 
-const rodape = `\n\n---\n<sub>K.A.I. · Kernel de Assistência Inteligente da oficina · seu comando entrou no registro do README. Esta issue fecha sozinha.</sub>`;
+const rodape = `\n\n---\n<sub>K.A.I. · Kernel de Assistência Inteligente · seu comando entrou no registro do README. Esta issue fecha sozinha.</sub>`;
 const mensagem = `Olá, **${login}**.\n\n${corpo}${rodape}`;
 
 log.entradas = [...(log.entradas ?? []), { quando: agora.toISOString(), login, comando: comando === "festa" ? "protocolo festa" : comando, resposta, issue: issue.number }].slice(-20);
@@ -138,7 +138,7 @@ if (args.seco) {
 } else {
   const api = (caminho, metodo, corpoJson) => fetch(`https://api.github.com/repos/${repo}${caminho}`, {
     method: metodo,
-    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "oficina-kai" },
+    headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "perfil-kai" },
     body: JSON.stringify(corpoJson),
   }).then((r) => { if (!r.ok) throw new Error(`${metodo} ${caminho}: ${r.status}`); });
   await api(`/issues/${issue.number}/comments`, "POST", { body: mensagem });

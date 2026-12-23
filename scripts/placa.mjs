@@ -6,7 +6,7 @@
 
 import { mkdir, writeFile } from "node:fs/promises";
 
-// O desenho do robô (o mesmo do K.A.I. nos painéis do HUD) mora em robo.mjs.
+// O desenho do robô (o mesmo do K.A.I. no terminal) mora em robo.mjs.
 import { CORPO, BRACO_PLACA, BRACO_ACENO, OLHOS, COR } from "./robo.mjs";
 
 const PX = 3;
@@ -57,7 +57,7 @@ function gerar(tema) {
   const mono = `font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace"`;
   const sans = `font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"`;
   const centroOlhos = `${11.5 * PX}px ${9 * PX}px`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="K.A.I., o robô da oficina, segurando uma placa: meu portfólio">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Robô do meu portfólio segurando uma placa: meu portfólio">
 <defs>
 <filter id="brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="brilhoFino" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
