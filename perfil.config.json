@@ -1,0 +1,15 @@
+{
+  "repositorio": "ChMoreiraa/ChMoreiraa",
+  "ocultar": ["Isabelly","Isabelly-meu-amor"],
+  "projetos": [
+    {"nome":"Ombuds Guardian","classificado":true,"resumo":"Ouvidoria para vistoria: denúncias, prazos, NFS-e e MFA por empresa."},
+    {"nome":"VeroCar","classificado":true,"resumo":"Marketplace de veículos: antifraude, vistoria e compra assistida."},
+    {"nome":"LibrasFlow","repo":"LibrasFloww","resumo":"Lê o alfabeto de Libras pela webcam e forma palavras ao vivo."},
+    {"nome":"Barbú","repo":"Barbearia_Barbu","resumo":"Agenda de barbearia: barbeiro, horário, fidelidade e lembretes.","linguagem":["Dart","#00B4AB"]},
+    {"nome":"CEPFlow","repo":"CEPFlow---API","resumo":"API REST que consulta e valida endereços pelo CEP, com testes."}
+  ],
+  "canais": [
+    {"id":"linkedin","rotulo":"LinkedIn","url":"https://www.linkedin.com/in/carlos-henrique-moreira-gon%C3%A7alves-b2720b323/"},
+    {"id":"email","rotulo":"E-mail","url":"mailto:ch.moreiragoncalves26@gmail.com"}
+  ]
+}

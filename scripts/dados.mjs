@@ -1,5 +1,5 @@
-// Carrega os dados do GitHub que alimentam o HUD e os resume em números prontos para desenhar.
-// Usado por hud.mjs (desenha os painéis) e kai.mjs (responde aos comandos das issues).
+// Carrega os dados do GitHub que alimentam os painéis e os resume em números prontos para desenhar.
+// Usado por paineis.mjs (desenha o reator e o terminal) e kai.mjs (responde aos comandos das issues).
 
 import { readFile } from "node:fs/promises";
 
@@ -19,7 +19,7 @@ export async function carregarUsuario({ usuario, entrada }) {
   if (!token || !usuario) throw new Error("Faltam GITHUB_TOKEN e/ou --usuario.");
   const resp = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": "oficina-hud" },
+    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": "perfil-readme" },
     body: JSON.stringify({ query: QUERY, variables: { login: usuario } }),
   });
   const json = await resp.json();
@@ -86,15 +86,15 @@ export function resumir(user, config, agora = new Date()) {
   };
 }
 
-// Os projetos que aparecem na página: só os do arsenal (os mesmos do README do perfil), nunca a
+// Os projetos que aparecem na página: só os do config (os mesmos do README), nunca a
 // lista inteira de repositórios. Os da empresa vêm sem data, porque o repositório é privado.
 export function vitrine(d, config) {
-  return config.arsenal.map((a) => {
-    if (a.classificado) return { nome: a.nome, mark: a.mark, classificado: true, dias: null, linguagem: "repositório da empresa", cor: "#8b949e" };
+  return config.projetos.map((a) => {
+    if (a.classificado) return { nome: a.nome, classificado: true, dias: null, linguagem: "repositório da empresa", cor: "#8b949e" };
     const r = d.repos.find((x) => x.nome.toLowerCase() === String(a.repo).toLowerCase());
     // "linguagem" no config corrige quando a principal do GitHub engana (o Barbú aparece como HTML)
     const [linguagem, cor] = a.linguagem ?? [r?.linguagem ?? "—", r?.cor ?? "#8b949e"];
-    return { nome: a.nome, mark: a.mark, repo: a.repo, classificado: false, dias: r?.dias ?? null, linguagem, cor };
+    return { nome: a.nome, repo: a.repo, classificado: false, dias: r?.dias ?? null, linguagem, cor };
   });
 }
 

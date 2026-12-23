@@ -1,6 +1,6 @@
 // O robô do K.A.I.: o mesmo mascote do portfólio, em pixel. Este arquivo guarda o desenho (a placa
-// do portfólio usa daqui) e desenharRobo(), que monta o robô em pé, com os dois braços, para os
-// painéis do HUD: ele respira, pisca, sorri e, se pedirem, acena.
+// do portfólio usa daqui) e desenharRobo(), que monta o robô em pé, com os dois braços, para o
+// terminal: ele respira, pisca, sorri e, se pedirem, acena.
 
 // Cabeça branca arredondada, visor preto, orelhas com anel de luz lilás, antena com bolinha,
 // corpo de ovo com o núcleo no peito. Os olhos e os braços são desenhados à parte.
