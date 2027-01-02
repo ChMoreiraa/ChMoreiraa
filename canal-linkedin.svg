@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="44" viewBox="0 0 200 44" role="img">
+<style>text{font-family:'JetBrains Mono','Cascadia Code',Consolas,'Courier New',monospace}</style>
+<rect x=".75" y=".75" width="198.5" height="42.5" rx="10" fill="#2a1d5c" stroke="rgba(185,162,255,.42)" stroke-width="1.5"/>
+<path d="M8 16V8H16M192 28V36H184" fill="none" stroke="#b9a2ff" stroke-width="2"/>
+<text x="22" y="27" font-size="12" fill="#67e8f9" font-weight="700">01</text>
+<text x="48" y="27" font-size="13" fill="#f7f4ff">LinkedIn</text>
+<text x="180" y="27" font-size="13" fill="#b9a2ff" text-anchor="end">↗</text>
+</svg>
